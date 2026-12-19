@@ -1,165 +1,171 @@
-# 户籍管理系统
+<div align="center">
 
-一个使用Rust和egui开发的现代化户籍管理系统，具有完整的增删改查功能和用户友好的界面。
+<img src="assets/icon.svg" width="96" height="96" alt="household-management Logo" />
 
-## 项目截图
+# Household Management
 
-图片来自[知乎项目介绍](https://zhuanlan.zhihu.com/p/2096939827879060657)。
+**A fast cross-platform desktop household registration manager built with Rust and egui — full CRUD, search, and form validation.**
 
-**户籍列表与详情（示例数据）**
+[![Release](https://img.shields.io/github/v/release/wangchaozhi/household-management?color=007aff&label=Release)](https://github.com/wangchaozhi/household-management/releases)
+[![Stars](https://img.shields.io/github/stars/wangchaozhi/household-management?style=flat&color=f59e0b)](https://github.com/wangchaozhi/household-management/stargazers)
 
-![户籍列表与详情（示例数据）](docs/images/zhihu/2096939827879060657-01.jpg)
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
-**新增户籍与表单校验**
+[Download Latest](https://github.com/wangchaozhi/household-management/releases/latest)
 
-![新增户籍与表单校验](docs/images/zhihu/2096939827879060657-02.jpg)
+</div>
 
-## 🚀 功能特性
+---
 
-- **户籍管理**: 完整的户籍信息增删改查
-- **家庭成员管理**: 支持多个家庭成员的详细信息管理
-- **搜索过滤**: 实时搜索户籍信息
-- **数据验证**: 完整的表单验证和错误提示
-- **现代化UI**: 使用egui框架的响应式界面
-- **自定义字体**: 支持中文字体显示
+A modern cross-platform household registration management desktop application built with Rust and egui, featuring complete CRUD operations, real-time search, and a clean, responsive user interface.
 
-## 🛠️ 技术栈
+## Screenshots
 
-- **Rust**: 系统编程语言
-- **egui**: 现代化的即时模式GUI框架
-- **serde**: 序列化/反序列化
-- **chrono**: 日期时间处理
-- **uuid**: 唯一标识符生成
+Images from the [Zhihu project introduction](https://zhuanlan.zhihu.com/p/2096939827879060657).
 
-## 📦 下载和安装
+**Household List & Details (Sample Data)**
 
-### 预编译版本 (推荐)
+![Household List & Details](docs/images/zhihu/2096939827879060657-01.jpg)
 
-从 [Releases 页面](https://github.com/wangchaozhi/rust_project/releases) 下载适合你系统的版本：
+**Add Household & Form Validation**
+
+![Add Household & Form Validation](docs/images/zhihu/2096939827879060657-02.jpg)
+
+## Features
+
+- **Household Management**: Complete create, read, update, and delete workflows for household records.
+- **Family Member Management**: Manage detailed records and relationships for multiple family members per household.
+- **Search & Filtering**: Instant real-time search across household records.
+- **Data Validation**: Comprehensive form validation (ID number format, required fields, date validity) with clear error feedback.
+- **Modern UI**: Responsive immediate-mode desktop UI powered by `egui`.
+- **Custom Font Support**: Built-in Chinese font rendering support.
+
+## Tech Stack
+
+- **Rust**: Systems programming language
+- **egui**: Modern immediate-mode GUI framework
+- **serde**: Serialization and deserialization
+- **chrono**: Date and time handling
+- **uuid**: Unique identifier generation
+
+## Installation
+
+### Prebuilt Releases (Recommended)
+
+Download the package for your platform from the [Releases page](https://github.com/wangchaozhi/household-management/releases):
 
 - **Windows**: `household_management-windows-x86_64.exe.zip`
-- **macOS**: `household_management-macos-universal.dmg` (支持Intel和Apple Silicon)
-- **Linux**: `household_management-linux-x86_64.AppImage` (便携版)
+- **macOS**: `household_management-macos-universal.dmg` (Intel & Apple Silicon)
+- **Linux**: `household_management-linux-x86_64.AppImage` (Portable)
 
-### 从源码编译
+### Build from Source
 
-#### 前置要求
-- Rust 1.70+ 
+#### Prerequisites
+
+- Rust 1.70+
 - Cargo
 
-#### Linux 额外依赖
+#### Additional Linux Dependencies
+
 ```bash
 sudo apt-get install libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libssl-dev
 ```
 
-#### 编译步骤
-1. 克隆仓库
+#### Build Steps
+
+1. Clone the repository:
+
 ```bash
-git clone https://github.com/wangchaozhi/rust_project.git
-cd rust_project
+git clone https://github.com/wangchaozhi/household-management.git
+cd household-management
 ```
 
-2. 编译并运行
+2. Build and run:
+
 ```bash
 cargo run --release
 ```
 
-## 🏗️ 项目结构
+## Project Structure
 
-```
+```text
 src/
-├── main.rs          # 程序入口
-├── lib.rs           # 库模块导出
-├── app.rs           # 应用核心
-├── config.rs        # 配置管理
-├── data/            # 数据层
+├── main.rs          # Application entry point
+├── lib.rs           # Library module exports
+├── app.rs           # Application core
+├── config.rs        # Configuration management
+├── data/            # Data layer
 │   ├── mod.rs
-│   ├── models.rs    # 数据模型
-│   ├── manager.rs   # 数据管理
-│   └── validation.rs # 数据验证
-├── ui/              # 界面层
+│   ├── models.rs    # Data models
+│   ├── manager.rs   # Data manager
+│   └── validation.rs # Data validation
+├── ui/              # UI layer
 │   ├── mod.rs
-│   ├── components.rs # UI组件
-│   ├── panels.rs    # 面板组件
-│   ├── dialogs.rs   # 对话框
-│   └── styles.rs    # 样式主题
-└── utils/           # 工具层
+│   ├── components.rs # UI components
+│   ├── panels.rs    # Panel components
+│   ├── dialogs.rs   # Dialogs
+│   └── styles.rs    # Themes & styles
+└── utils/           # Utilities
     ├── mod.rs
-    ├── date.rs      # 日期工具
-    ├── format.rs    # 格式化工具
-    └── export.rs    # 导出工具
+    ├── date.rs      # Date helpers
+    ├── format.rs    # Formatting helpers
+    └── export.rs    # Export helpers
 ```
 
-## 🎯 主要功能
+## Core Capabilities
 
-### 户籍管理
-- 添加新户籍
-- 编辑现有户籍
-- 删除户籍
-- 查看户籍详情
+### Household Management
+- Add new households
+- Edit existing households
+- Delete households
+- View household details
 
-### 家庭成员管理
-- 添加家庭成员
-- 编辑成员信息
-- 删除成员
-- 关系管理
+### Family Member Management
+- Add family members
+- Edit member details
+- Remove members
+- Manage family relationships
 
-### 数据验证
-- 身份证号格式验证
-- 必填字段检查
-- 日期有效性验证
-- 用户友好的错误提示
+### Data Validation
+- ID number format validation
+- Required field checks
+- Date validity checks
+- User-friendly error prompts
 
-## 🔧 开发
+## Development
 
-### 编译
 ```bash
+# Build
 cargo build
-```
 
-### 测试
-```bash
+# Run tests
 cargo test
-```
 
-### 发布版本
-```bash
+# Release build
 cargo build --release
 ```
 
-## 🚀 自动化构建
+## Automated Builds & Releases
 
-本项目使用 GitHub Actions 进行自动化构建和发布：
+This project uses GitHub Actions for CI/CD:
 
-### CI/CD 工作流
-- **CI**: 每次推送和PR时运行测试和构建检查
-- **Release**: 创建标签时自动构建所有平台的发布版本
+- **CI**: Runs tests and build checks on every push and pull request.
+- **Release**: Automatically builds and publishes packages for all platforms when a version tag is pushed:
 
-### 创建发布
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
-GitHub Actions 会自动：
-- 构建 Linux AppImage
-- 构建 macOS 通用 DMG  
-- 构建 Windows 可执行文件
-- 创建 GitHub Release 并上传所有构建产物
+GitHub Actions automatically builds:
+- **Linux**: `x86_64` (AppImage)
+- **Windows**: `x86_64` (executable + installer)
+- **macOS**: Universal binary (Intel + Apple Silicon DMG)
 
-### 支持平台
-- **Linux**: x86_64 (AppImage 格式)
-- **Windows**: x86_64 (可执行文件 + 安装程序)
-- **macOS**: 通用二进制 (Intel + Apple Silicon)
-
-## 📝 许可证
+## License
 
 MIT License
 
-## 🤝 贡献
+## Contributing & Contact
 
-欢迎提交Issue和Pull Request！
-
-## 📞 联系方式
-
-如有问题，请通过GitHub Issues联系。
+Issues and Pull Requests are welcome! Please reach out via GitHub Issues if you have any questions.
