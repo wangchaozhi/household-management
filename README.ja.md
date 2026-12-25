@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/household-management?color=007aff&label=Release)](https://github.com/wangchaozhi/household-management/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/household-management?style=flat&color=f59e0b)](https://github.com/wangchaozhi/household-management/stargazers)
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+[简体中文](README.md) | [English](README.en.md) | **日本語**
 
 [最新版をダウンロード](https://github.com/wangchaozhi/household-management/releases/latest)
 
